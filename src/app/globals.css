@@ -219,7 +219,10 @@ h1 { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 58px); font-weight
   .navigation { gap: 18px; height: 64px; }
   .nav-links { gap: 23px; }
   .nav-actions { gap: 2px; padding-left: 13px; }
-  .orbit-art { height: 235px; margin-inline: -10px; margin-bottom: 25px; }
+  .orbit-art { height: auto; min-height: 235px; padding-top: 235px; margin-inline: -10px; margin-bottom: 25px; }
+  .orbit-illustration { bottom: auto; height: 235px; }
+  .art-caption { top: 217px; bottom: auto; }
+  .verse-disclosure { position: relative; right: auto; top: auto; max-width: 100%; margin-top: 10px; }
   .orbit-illustration > svg { width: 125%; max-width: none; margin-left: -12.5%; }
   .profile-heading { flex-wrap: wrap; gap: 10px 20px; }
   .profile-heading h1 { font-size: 48px; }
@@ -249,7 +252,9 @@ h1 { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 58px); font-weight
   .github-nav { display: none; }
   .nav-actions { border: 0; padding-left: 0; }
   .wordmark { font-size: 24px; }
-  .orbit-art { height: 220px; margin-top: -5px; }
+  .orbit-art { min-height: 220px; padding-top: 220px; margin-top: -5px; }
+  .orbit-illustration { height: 220px; }
+  .art-caption { top: 202px; }
   .orbit-illustration > svg { width: 165%; margin-left: -32.5%; }
   .art-caption { font-size: 10px; }
   .sanskrit-drift span { font-size: 15px; }
