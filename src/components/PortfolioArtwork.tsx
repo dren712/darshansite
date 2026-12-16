@@ -2,7 +2,7 @@ import type { ProjectId } from "@/content/portfolio";
 import { CosmicField } from "@/components/CosmicField";
 
 export function OrbitArtwork() {
-  return <div className="orbit-art"><CosmicField /><div className="sanskrit-drift" aria-hidden="true" lang="sa"><span>कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</span><span>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि</span></div><svg viewBox="0 0 840 270" fill="none" aria-hidden="true">
+  return <div className="orbit-art"><div className="orbit-illustration" aria-hidden="true"><CosmicField /><div className="sanskrit-drift" lang="sa"><span>कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</span><span>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि</span></div><svg viewBox="0 0 840 270" fill="none">
     <defs><radialGradient id="orbit-halo"><stop stopColor="currentColor" stopOpacity=".09" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></radialGradient><linearGradient id="orbit-line"><stop stopColor="currentColor" stopOpacity="0" /><stop offset=".5" stopColor="currentColor" stopOpacity=".5" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></linearGradient></defs>
     <ellipse cx="420" cy="140" rx="240" ry="130" fill="url(#orbit-halo)" />
     {Array.from({ length: 65 }, (_, i) => <circle key={i} cx={(i * 137.508 + 31) % 840} cy={(i * 71.37 + 11) % 270} r={i % 9 === 0 ? 1.3 : .65} fill="currentColor" opacity={.15 + (i % 5) * .1} />)}
@@ -12,7 +12,7 @@ export function OrbitArtwork() {
     <path d="M420 60V76M420 194V210M345 135H361M479 135H495" stroke="currentColor" strokeOpacity=".35" /><circle className="orbit-satellite" cx="594" cy="65" r="4" fill="currentColor" /><circle cx="244" cy="203" r="3" fill="currentColor" opacity=".7" />
     <path d="M594 65H651L666 50M244 203H182L167 218" stroke="currentColor" strokeOpacity=".2" />
     <g fill="currentColor" opacity=".55" fontSize="9" fontFamily="monospace" letterSpacing="1.5"><text x="670" y="51">VERIFY</text><text x="111" y="223">BUILD</text><text x="22" y="33">EXPLORATIONS IN TRUST</text><text x="22" y="248">18.5204° N / 73.8567° E</text><text x="684" y="248">ALWAYS CURIOUS</text></g>
-  </svg><span className="art-caption">A little curiosity. A lot of building.</span><details className="verse-disclosure"><summary>THE VERSE BEHIND THE COSMOS +</summary><div className="verse-content"><p lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</p><p>Focus on the work, not on owning its fruits. Do not make the result your motive, nor become attached to inaction.</p><p>A personal rendering of Krishna’s words to Arjuna. Bhagavad Gita 2.47, within the Mahabharata.</p><a href="https://www.holy-bhagavad-gita.org/chapter/2/verse/47" target="_blank" rel="noopener noreferrer">Read verse and commentary ↗</a></div></details></div>;
+  </svg></div><span className="art-caption">A little curiosity. A lot of building.</span><details className="verse-disclosure"><summary>THE VERSE BEHIND THE COSMOS +</summary><div className="verse-content"><p lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</p><p>Focus on the work, not on owning its fruits. Do not make the result your motive, nor become attached to inaction.</p><p>A personal rendering of Krishna’s words to Arjuna. Bhagavad Gita 2.47, within the Mahabharata.</p><a href="https://www.holy-bhagavad-gita.org/chapter/2/verse/47" target="_blank" rel="noopener noreferrer">Read verse and commentary ↗</a></div></details></div>;
 }
 
 export function ProjectArtwork({ id }: { id: ProjectId }) {

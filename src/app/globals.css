@@ -62,7 +62,8 @@ svg { flex-shrink: 0; }
 .skip-link:focus { top: 12px; }
 .hero { padding-top: 23px; }
 .orbit-art { position: relative; color: var(--accent); margin: 0 -22px 30px; height: 270px; isolation: isolate; }
-.orbit-art > svg { width: 100%; height: 100%; position: relative; pointer-events: none; }
+.orbit-illustration { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.orbit-illustration > svg { width: 100%; height: 100%; position: relative; }
 .art-caption { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-family: var(--serif); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .cosmic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .8; }
 .sanskrit-drift { position: absolute; inset: 20px 5% 30px; pointer-events: none; overflow: hidden; z-index: -1; color: var(--accent); font-family: "Noto Sans Devanagari", sans-serif; }
@@ -219,8 +220,7 @@ h1 { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 58px); font-weight
   .nav-links { gap: 23px; }
   .nav-actions { gap: 2px; padding-left: 13px; }
   .orbit-art { height: 235px; margin-inline: -10px; margin-bottom: 25px; }
-  .orbit-art > svg { width: 125%; max-width: none; margin-left: -12.5%; }
-  .orbit-art { overflow: clip; }
+  .orbit-illustration > svg { width: 125%; max-width: none; margin-left: -12.5%; }
   .profile-heading { flex-wrap: wrap; gap: 10px 20px; }
   .profile-heading h1 { font-size: 48px; }
   .profile-handle { font-size: 11px; }
@@ -250,7 +250,7 @@ h1 { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 58px); font-weight
   .nav-actions { border: 0; padding-left: 0; }
   .wordmark { font-size: 24px; }
   .orbit-art { height: 220px; margin-top: -5px; }
-  .orbit-art > svg { width: 165%; margin-left: -32.5%; }
+  .orbit-illustration > svg { width: 165%; margin-left: -32.5%; }
   .art-caption { font-size: 10px; }
   .sanskrit-drift span { font-size: 15px; }
   .sanskrit-drift span:first-child { left: -30%; }
