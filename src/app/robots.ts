@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://darshangaikwad.dev/sitemap.xml",
+    sitemap: "https://darshangaikwad.online/sitemap.xml",
   };
 }
