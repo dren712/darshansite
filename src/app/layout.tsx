@@ -2,96 +2,47 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F9F9F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#111210",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://darshangaikwad.online"),
-  title: {
-    default: "Darshan Gaikwad · AI-Native Systems Thinker & Builder",
-    template: "%s · Darshan Gaikwad",
-  },
-  description:
-    "AI-native systems thinker and builder. Working across cryptography, Solana primitives, and autonomous agents.",
-  keywords: [
-    "Darshan Gaikwad",
-    "Systems Thinker",
-    "AI-Native Builder",
-    "Technical Orchestrator",
-    "Solana",
-    "Autonomous Agents",
-    "Cryptographic Infrastructure",
-    "Ed25519",
-    "Anchor Framework",
-    "Rust",
-    "TypeScript",
-    "PROVN Protocol",
-  ],
+  title: { default: "Darshan Gaikwad — Protocol Lead & Systems Builder", template: "%s · Darshan Gaikwad" },
+  description: "Protocol lead working across Web3, zero-knowledge, and cryptography. Tech lead building software for chartered accountants. Explore my work in verifiable systems, Solana, and autonomous agents.",
+  keywords: ["Darshan Gaikwad", "dren712", "Protocol Engineer", "Cryptography", "Zero Knowledge", "Solana", "Systems Engineering", "PROVN", "Sentinel Finance", "FORGE"],
   authors: [{ name: "Darshan Gaikwad", url: "https://github.com/dren712" }],
   creator: "Darshan Gaikwad",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://darshangaikwad.online",
-    title: "Darshan Gaikwad · AI-Native Systems Thinker & Builder",
-    description:
-      "Architecture > Systems > Optimization >> Code. AI-native systems thinker building infrastructure for the AI-native internet.",
+    title: "Darshan Gaikwad — Protocol Lead & Systems Builder",
+    description: "Cryptography, verifiable software, and systems that work in the real world. Selected work by dren712.",
     siteName: "Darshan Gaikwad",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Darshan Gaikwad · Systems Thinker & Infrastructure Builder",
-    description:
-      "Architecture > Systems > Optimization >> Code. Systems thinker building infrastructure for the AI-native internet.",
+    title: "Darshan Gaikwad — Protocol Lead & Systems Builder",
+    description: "Cryptography, verifiable software, and systems that work in the real world.",
     creator: "@DarshanVG712",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className="bg-paper text-ink selection:bg-nordic-red/10 selection:text-nordic-red">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var stored = localStorage.getItem('theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (stored === 'dark' || (!stored && prefersDark)) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="light"?"light":"dark"}catch(e){}` }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap"
-          rel="stylesheet"
-        />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-paper text-ink antialiased min-h-[100dvh] flex flex-col font-sans">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
