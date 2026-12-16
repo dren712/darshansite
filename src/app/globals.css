@@ -61,15 +61,20 @@ svg { flex-shrink: 0; }
 .skip-link { position: fixed; z-index: 50; top: -80px; left: 20px; background: var(--accent); color: var(--button-text); padding: 12px 20px; }
 .skip-link:focus { top: 12px; }
 .hero { padding-top: 23px; }
-.orbit-art { position: relative; color: var(--accent); margin: 0 -22px 30px; height: 270px; isolation: isolate; }
-.orbit-illustration { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
-.orbit-illustration > svg { width: 100%; height: 100%; position: relative; }
-.art-caption { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-family: var(--serif); font-size: 12px; color: var(--muted); white-space: nowrap; }
-.cosmic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .8; }
-.sanskrit-drift { position: absolute; inset: 20px 5% 30px; pointer-events: none; overflow: hidden; z-index: -1; color: var(--accent); font-family: "Noto Sans Devanagari", sans-serif; }
-.sanskrit-drift span { display: block; position: absolute; font-size: 19px; opacity: .08; white-space: nowrap; letter-spacing: 2px; animation: verse-drift 32s ease-in-out infinite alternate; }
-.sanskrit-drift span:first-child { top: 22%; left: 5%; transform: rotate(-9deg); }
-.sanskrit-drift span:last-child { right: 1%; bottom: 18%; animation-delay: -12s; }
+.orbit-art { --cosmos-height: 330px; position: relative; color: var(--accent); margin: 0 -22px 30px; min-height: var(--cosmos-height); padding-top: var(--cosmos-height); isolation: isolate; }
+.orbit-illustration { position: absolute; inset: 0 0 auto; height: var(--cosmos-height); overflow: clip; }
+.cosmic-scene { position: relative; width: 100%; height: 100%; }
+.cosmic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.verse-flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transform: translate3d(var(--field-x, 0px), var(--field-y, 0px), 0) rotate(var(--field-turn, 0deg)); }
+.cosmic-contour { stroke: var(--accent); stroke-opacity: .18; stroke-dasharray: 1 9; }
+.cosmic-verse { fill: var(--accent); opacity: .45; font-family: "Noto Sans Devanagari", sans-serif; font-size: 17px; letter-spacing: 1px; }
+.cosmic-word { fill: var(--text); opacity: .88; font-family: "Noto Sans Devanagari", sans-serif; font-size: 54px; }
+.cosmic-center-note { fill: var(--accent); opacity: .65; font-family: var(--sans); font-size: 8px; letter-spacing: 2px; }
+.cosmos-instruction { position: absolute; left: 18px; bottom: 14px; color: var(--muted); font-size: 8px; letter-spacing: .12em; pointer-events: none; }
+.touch-instruction { display: none; }
+.cosmos-motion-toggle { position: absolute; right: 12px; bottom: 6px; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; border: 1px solid transparent; border-radius: 4px; padding: 6px 8px; background: var(--bg); color: var(--muted); font-size: 9px; }
+.cosmos-motion-toggle:hover { border-color: var(--line); color: var(--text); }
+.cosmos-motion-toggle[aria-pressed="true"] { color: var(--secondary); border-color: var(--line-soft); }
 .verse-disclosure { position: absolute; right: 20px; top: 13px; max-width: 390px; z-index: 2; }
 .verse-disclosure summary { color: var(--muted); font-size: 10px; letter-spacing: .08em; cursor: pointer; list-style: none; text-align: right; padding: 9px; }
 .verse-disclosure summary::-webkit-details-marker { display: none; }
@@ -209,21 +214,26 @@ h1 { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 58px); font-weight
 .footer-socials { display: flex; gap: 9px; align-items: center; }
 .footer-socials a { display: grid; place-items: center; width: 29px; height: 32px; color: var(--muted); }
 .footer-socials a:hover { color: var(--text); }
-@keyframes verse-drift { to { translate: 20px -10px; } }
+@media (hover: none), (pointer: coarse) {
+  .pointer-instruction { display: none; }
+  .touch-instruction { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmos-motion-toggle, .cosmos-instruction { display: none; }
+}
 @media (min-width: 1000px) {
   main.page-width { border-inline: 1px solid var(--line-soft); width: 940px; padding-inline: 49px; }
   .site-header .page-width, .site-footer.page-width { width: 840px; }
+}
+@media (max-width: 900px) {
+  .verse-disclosure { position: relative; right: auto; top: auto; max-width: 100%; margin-top: 10px; }
 }
 @media (max-width: 700px) {
   .page-width { width: calc(100% - 40px); }
   .navigation { gap: 18px; height: 64px; }
   .nav-links { gap: 23px; }
   .nav-actions { gap: 2px; padding-left: 13px; }
-  .orbit-art { height: auto; min-height: 235px; padding-top: 235px; margin-inline: -10px; margin-bottom: 25px; }
-  .orbit-illustration { bottom: auto; height: 235px; }
-  .art-caption { top: 217px; bottom: auto; }
-  .verse-disclosure { position: relative; right: auto; top: auto; max-width: 100%; margin-top: 10px; }
-  .orbit-illustration > svg { width: 125%; max-width: none; margin-left: -12.5%; }
+  .orbit-art { --cosmos-height: 280px; margin-inline: -10px; margin-bottom: 25px; }
   .profile-heading { flex-wrap: wrap; gap: 10px 20px; }
   .profile-heading h1 { font-size: 48px; }
   .profile-handle { font-size: 11px; }
@@ -252,13 +262,10 @@ h1 { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 58px); font-weight
   .github-nav { display: none; }
   .nav-actions { border: 0; padding-left: 0; }
   .wordmark { font-size: 24px; }
-  .orbit-art { min-height: 220px; padding-top: 220px; margin-top: -5px; }
-  .orbit-illustration { height: 220px; }
-  .art-caption { top: 202px; }
-  .orbit-illustration > svg { width: 165%; margin-left: -32.5%; }
-  .art-caption { font-size: 10px; }
-  .sanskrit-drift span { font-size: 15px; }
-  .sanskrit-drift span:first-child { left: -30%; }
+  .orbit-art { --cosmos-height: 250px; margin-top: -5px; }
+  .cosmic-word { font-size: 65px; }
+  .cosmos-instruction { left: 10px; font-size: 6px; }
+  .cosmos-motion-toggle { right: 2px; font-size: 8px; }
   .verse-disclosure { right: 0; max-width: 100%; top: 0; }
   .verse-disclosure summary { font-size: 8px; }
   .verse-content p[lang="sa"] { font-size: 15px; }
