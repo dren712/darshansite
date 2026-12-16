@@ -131,7 +131,8 @@ export function CosmicField() {
     }
 
     function move(event: PointerEvent) {
-      if (event.pointerType === "touch" || !finePointer.matches || motion.matches || pausedRef.current) return;
+      // Track the cursor while paused; the drawing stays frozen, but resume uses its current position.
+      if (event.pointerType === "touch" || !finePointer.matches || motion.matches) return;
       pointer.x = event.clientX - bounds.left;
       pointer.y = event.clientY - bounds.top;
       pointer.active = pointer.x >= 0 && pointer.x <= width && pointer.y >= 0 && pointer.y <= height;
