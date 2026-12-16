@@ -47,8 +47,8 @@ export const projects = [
     description: "Policy boundaries for autonomous finance. A Solana prototype for vault invariants, quarantine, and emergency asset containment—not DEX execution.",
     stack: ["Rust", "Anchor", "Pyth", "TypeScript"],
     repo: "https://github.com/dren712/sentinel",
-    demo: "https://sentinel-finance-production-4560.up.railway.app/",
-    demoLabel: "Explore prototype",
+    demo: "https://github.com/dren712/sentinel/blob/main/docs/TECHNICAL.md",
+    demoLabel: "Read architecture",
   },
   {
     id: "forge",
